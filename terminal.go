@@ -230,9 +230,11 @@ func CurrentHeight() int {
 
 // Flush buffer and ensure that it will not overflow screen
 func Flush() {
+	height := Height()
 	for idx, str := range strings.SplitAfter(Screen.String(), "\n") {
-		if idx > Height() {
-			return
+		// Only enforce a row limit when the terminal reports a positive height.
+		if height > 0 && idx >= height {
+			break
 		}
 
 		Output.WriteString(str)
